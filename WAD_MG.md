@@ -31,6 +31,7 @@ Voor de Flatfield Global analyse worden alle pixels in het beeld gebruikt, behal
 * Flatfield Global - SD: standaard deviatie van alle pixel waardes
 * Flatfield Global - SNR: Mean / SD
 
+Voor de ROI analyse wordt een vierkante ROI, grootte 10mm x 10mm, over het gehele beeld heen 'geschoven' in stapjes van 5mm. Van elke ROI worden een aantal grootheden berekend.
 Flatfield ROI - SNR
 
 
