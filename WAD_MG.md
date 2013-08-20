@@ -3,11 +3,13 @@ De analysemodule WAD_MG voor WAD software is bedoeld voor analyse van flatfield 
 1. WAD_MG_AEC: analyse van parameters uit de DICOM header gerelateerd aan de belichtingsautomaat (Automatic Exposure Control, AEC)
 1. WAD_MG_flatField: analyse van een flatfield opname
 
-De opnames worden met een flatfield fantoom (EUREF: 'standaard test block') gemaakt worden, doorgaans een PMMA blok van 4 tot 5 cm dat de gehele detector bedekt. Voor de AEC test opnamen moet de automaat gebruikt worden. Voor de flatfield opname kan een vaste mAs waarde (vergelijkbaar met de waarde die de belichtingsautomaat geeft) gebruikt worden, dit heeft als voordeel dat de detector onafhankelijk van de belichtingsautomaat getest wordt, en als nadeel dat de buisopbrengst van invloed is op de resultaat. De flatfield analyse kan ook op een opname met de belichtingsautomaat worden uitgevoerd.
+De opnames worden met een flatfield fantoom (EUREF: 'standaard test block') gemaakt worden, doorgaans een PMMA blok van 4 tot 5 cm dat de gehele detector bedekt. Voor de AEC test opnamen moet de automaat gebruikt worden. Voor de flatfield opname kan een vaste mAs waarde (vergelijkbaar met de waarde die de belichtingsautomaat geeft) gebruikt worden, dit heeft als voordeel dat de detector onafhankelijk van de belichtingsautomaat getest wordt, en als nadeel dat de buisopbrengst van invloed is op de resultaat. De flatfield analyse kan ook op een opname met de belichtingsautomaat worden uitgevoerd. Voor de flatfield analyse is het essentieel dat een DICOM type 'for processing' (klasse codering: 1.2.840.10008.5.1.4.1.1.1.2.1) gebruikt wordt.
 
 ## Functionele beschrijving
 ### WAD_MG_AEC
-Deze actie haalt een aantal parameters uit de DICOM header, gerelateerd aan de werking van de belichtingsautomaat:
+Deze actie haalt een aantal parameters uit de DICOM header, gerelateerd aan de werking van de belichtingsautomaat. De opname moet dus met de belichtingsautomaat zijn gemaakt.
+
+_Beschrijving van de analyse_
 * AEC - Exposure [mAs]: uit DICOM veld ExposureInuAs, of als dat niet gedefinieerd is: Exposure
 * AEC - Exposure Index: DICOM veld te configureren (configuratie file, zie hieronder)
 * AEC - Exposure Time: uit DICOM veld ExposureTime
@@ -21,6 +23,15 @@ Overige velden:
 * AEC Sensor: uit DICOM veld ExposureControlModeDescription
 
 ### WAD_MG_flatField
+De functionaliteit van de actie WAD_MG_flatField is gelijk aan die van het programma FlatFieldTest.exe dat beschikbaar is gesteld via de [EUREF](http://www.euref.org). NB: Voor de flatfield analyse is het essentieel dat een DICOM type 'for processing' (klasse codering: 1.2.840.10008.5.1.4.1.1.1.2.1) gebruikt wordt.
+
+_Beschrijving van de analyse_
+Voor de Flatfield Global analyse worden alle pixels in het beeld gebruikt, behalve enkele rijen bovenaan en onderaan de detector (zie parameter skipRows in configuratie file)
+* Flatfield Global - Mean: gemiddelde van alle pixel waardes
+* Flatfield Global - SD: standaard deviatie van alle pixel waardes
+* Flatfield Global - SNR: Mean / SD
+
+Flatfield ROI - SNR
 
 
 ## Configuratie file
