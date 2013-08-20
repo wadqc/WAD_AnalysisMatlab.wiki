@@ -8,12 +8,17 @@ De opnames worden met een flatfield fantoom (EUREF: 'standaard test block') gema
 ## Functionele beschrijving
 ### WAD_MG_AEC
 Deze actie haalt een aantal parameters uit de DICOM header, gerelateerd aan de werking van de belichtingsautomaat:
-* AEC - Exposure [mAs]: uit DICOM veld: ExposureInuAs, of als dat niet gedefinieerd is: Exposure
+* AEC - Exposure [mAs]: uit DICOM veld ExposureInuAs, of als dat niet gedefinieerd is: Exposure
 * AEC - Exposure Index: DICOM veld te configureren (configuratie file, zie hieronder)
-* AEC - Exposure Time: uit DICOM veld: ExposureTime
-* AEC - Organ Dose: uit DICOM veld: OrganDose
-* AEC - Entrance Dose [mGy]: uit DICOM veld: EntranceDoseInmGy
+* AEC - Exposure Time: uit DICOM veld ExposureTime
+* AEC - Organ Dose: uit DICOM veld OrganDose
+* AEC - Entrance Dose [mGy]: uit DICOM veld EntranceDoseInmGy
 
+Overige velden:
+* kVp: uit DICOM veld KVP
+* AEC Anode Target Material: uit DICOM veld AnodeTargetMaterial
+* AEC Filter Material: uit DICOM veld FilterMaterial
+* AEC Sensor: uit DICOM veld ExposureControlModeDescription
 
 ### WAD_MG_flatField
 
