@@ -57,6 +57,10 @@ Acties
   `<kVp>`
 
 * WAD_MG_flatField
+
  * Parameters `<params>`
 
   `<skipRows>` aantal rijen dat overgeslagen moet worden in de flatfield analyse. Als de eerste rijen sterk afwijkende pixel waarden hebben (en dus compleet als 'deviating pixel' worden geclassificeerd) wordt het maximum aantal deviating pixels (200) bereikt. De tekst `auto` kan worden gebruikt in plaats van een getal, in dat geval wordt de eerste rij waarvan het gemiddelde ongelijk is aan het gemiddelde van de vorige rij geincludeerd in de analyse.
+  `<threshold>` fractionele drempelwaarde (fractie van gemiddelde) voor detectie van 'deviating pixels'.
+  `<thresholdSNR>` fractionele drempelwaarde (fractie van gemiddelde SNR) voor detectie van 'deviating ROIs'.
+
