@@ -66,6 +66,16 @@ Een complete lijst met de coordinaten van de deviating pixels is te vinden in 'n
 
   `<thresholdSNR>` fractionele drempelwaarde (fractie van gemiddelde SNR) voor detectie van 'deviating ROIs'.
 
+ * Actielimieten
+
+  `<mean>` Flatfield global mean.
+
+  `<SNR_ROI>` Gemiddelde van de SNR-per-ROI.
+
+  Voor de overige resultaten kunnen ook actielimieten gezet worden, de naamgeving van de velden is:
+
+  `<SD>` `<SNR>` `<mean_ROI>` `<SD_ROI`>
+
 ### Voorbeeld configuratie file
 ```<?xml version="1.0" encoding="UTF-8"?>
 
