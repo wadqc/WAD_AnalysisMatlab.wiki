@@ -33,11 +33,30 @@ Voor de Flatfield Global analyse worden alle pixels in het beeld gebruikt, behal
 
 Voor de ROI analyse wordt een vierkante ROI, grootte 10mm x 10mm, over het gehele beeld heen 'geschoven' in stapjes van 5mm. Van elke ROI worden een aantal grootheden berekend:
 * Flatfield ROI - SNR: SNR (=mean/SD) per ROI, gemiddeld over alle ROI's
-* Flatfield Deviating Pixels - aantal pixels dat onder of boven de drempelwaarde ligt. Drempelwaarde is gedefinieerd als fractie van het gemiddelde ROI signaal. De fractie moet gedefinieerd worden, zie parameter `threshold` in de configuratie file.
-* Flatfield Deviating ROIs - aantal ROIs waarvan de SNR onder of boven de drempelwaarde ligt. Drempelwaarde is gedefinieerd als fractie van de gemiddelde SNR-per-ROI. De fractie moet gedefinieerd worden, zie parameter `SNRthreshold` in de configuratie file.
+* Flatfield Deviating Pixels - aantal pixels dat onder of boven de drempelwaarde ligt. Drempelwaarde is gedefinieerd als fractie van het gemiddelde ROI signaal. De fractie moet gedefinieerd worden, zie parameter `threshold` in de configuratie file. Een typische waarde is 0.2. Het aantal deviating pixels is beperkt tot maximaal 200.
+* Flatfield Deviating ROIs - aantal ROIs waarvan de SNR onder of boven de drempelwaarde ligt. Drempelwaarde is gedefinieerd als fractie van de gemiddelde SNR-per-ROI. De fractie moet gedefinieerd worden, zie parameter `SNRthreshold` in de configuratie file. Een typische waarde is 0.2.
 
 De ROI analyse genereert ook een afbeelding van de flatfield opname met daaroverheen de Deviating Pixels in rood gemarkeerd en de Deviating ROIs in blauw. Aangezien de mammogrammen doorgaans vrij veel pixels bevatten, wordt slechts 1 op de 25 pixels weergegeven, en de Deviating Pixels kunnen ook over elkaar heen vallen. De afbeelding is dus duidelijk indicatief.
 
 Een complete lijst met de coordinaten van de deviating pixels is te vinden in 'niveau 2' van de resultaten.
 
 ## Configuratie file
+Acties
+* WAD_MG_AEC
+
+ * Parameters `<params>`
+
+  `<EI_field>` naam van het DICOM veld waar de Exposure Index uit gehaald moet worden. De naamgeving is die van de Matlab DICOM info structuur.
+
+ * Actielimieten
+  `<Exposure>`
+  `<ExposureIndex>`
+  `<ExposureTime>`
+  `<OrganDose>`
+  `<EntranceDose>`
+  `<kVp>`
+
+* WAD_MG_flatField
+ * Parameters `<params>`
+
+  `<skipRows>` aantal rijen dat overgeslagen moet worden in de flatfield analyse. Als de eerste rijen sterk afwijkende pixel waarden hebben (en dus compleet als 'deviating pixel' worden geclassificeerd) wordt het maximum aantal deviating pixels (200) bereikt. De tekst `auto` kan worden gebruikt in plaats van een getal, in dat geval wordt de eerste rij waarvan het gemiddelde ongelijk is aan het gemiddelde van de vorige rij geincludeerd in de analyse.
