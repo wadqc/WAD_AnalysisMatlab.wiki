@@ -16,7 +16,26 @@ _Beschrijving van de analyse_
 * Transmitter - Frequentie: beschikbaar in DICOM veld ImagingFrequency
 
 ### WAD_MR_geomXY
-Deze actie berekent diameter in horizontale en verticale richting van een rond (of elliptisch) fantoom. De berekening bestaat uit de volgende stappen:
+Deze actie berekent diameter in horizontale en verticale richting van een rond (of elliptisch) fantoom. Alleen beelden zonder enige objecten in het fantoom zijn geschikt voor deze actie. De berekening bestaat uit de volgende stappen:
+
+1. image interpolation (optional)
+1. edge detection using Canny edge filter:
+   - calculate norm of gradient
+   - thresholding on norm of gradient
+   - thinning of edge by one of following two options:
+     a) selection of pixel with largest gradient
+     b) find zero-crossing of 2nd derivative by sub-pixel interpolation
+1. fit ellipse to detected/selected edge points
+1. selection of points based on angle (to exclude edge pixels at location
+   of the air bubble in the phantom) and distance from fitted edge ( to
+   exclude falsely detected edge points (2nd and 3rd iteration). These 
+   parameters are configurable.
+1. repeat steps 3 and 4 twice (three iterations in total)
+
+_Beschrijving van de analyse_
+* Geometrie X - Diameter [mm]: horizontale diameter
+* Geometrie Y - Diameter [mm]: verticale diameter
+Op resultaten niveau 2 wordt een afbeelding gepresenteerd die de gefitte ellips toont.
 
 
 ### WAD_MR_geomZ
@@ -72,6 +91,10 @@ De transmitter frequentie is doorgaans te vinden in het standaard DICOM veld Ima
 
 
 * **WAD_MR_geomXY**
+
+ * Parameters `<params>`
+
+
 
 * **WAD_MR_geomZ**
 
