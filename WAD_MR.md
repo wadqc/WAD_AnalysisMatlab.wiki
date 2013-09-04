@@ -226,5 +226,27 @@ _Resultaten van de analyse_
 
 
 * **WAD_MR_SNR_MultiChannel**
+ * Parameters `<params>`
+```
+<params>
+    <!-- Custom VUmc sequentie met UserCV nograd=1 en saveinter=1 -->
+    <!-- dus uncombined coil images van single slice -->
+    <!-- toegestaan: <nummmer>, firstInSeries, lastInSeries, inNextSeries -->
+    <combinedImage>lastInSeries</combinedImage>
+    <!-- achtergrond ROI positie (vanuit centrum fantoom) voor SNR en ghosting -->
+    <!-- let op: dit is voor beeld ZONDER 2D GradWarp! -->
+    <!-- default waarde is 108, waarde in [mm]  -->
+    <backgroundROIshift>112</backgroundROIshift>
+    <!-- achtergrond ROI grootte voor SNR en ghosting -->
+    <!-- default waarde is 7, waarde in [mm]  -->
+    <backgroundROIsize>7</backgroundROIsize>
+    <!-- Fantoom ROI grootte voor SNR, ghosting en uniformiteit -->
+    <!-- default waarde is 75, waarde in [mm] -->
+    <ROIradius>75</ROIradius>
+    <!-- overige opties: zie WAD_MR_geomXY deze kunnen hier ook gebruikt worden -->
+</params>
+```
+
+ * Actielimieten `<limits>` zijn niet mogelijk met WAD_MR_SNR_MultiChannel
 
 * **WAD_MR_B0_uniformity**
