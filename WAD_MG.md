@@ -77,7 +77,8 @@ Een complete lijst met de coordinaten van de deviating pixels is te vinden in 'n
   `<SD>` `<SNR>` `<mean_ROI>` `<SD_ROI`>
 
 ### Voorbeeld configuratie file
-```<?xml version="1.0" encoding="UTF-8"?>
+```
+<?xml version="1.0" encoding="UTF-8"?>
 
 <!--
     Configuratie voor WAD MG analyse module
