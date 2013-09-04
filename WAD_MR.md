@@ -30,38 +30,53 @@ Deze actie berekent diameter in horizontale en verticale richting van een rond (
 * **WAD_MR_TxAmplFreq**
 
  * Parameters `<params>`
-       - als de transmitter amplitude is opgeslagen als getal, in een privé veld field (GE), provide the field name, and the data type:
-            ```<params>
-                <TxAmpl>
-                    <field>Private_0019_1094</field>
-                    <type>int16</type>
-                </TxAmpl>
-                <TxFreq>
-                    <field>ImagingFrequency</field>
-                </TxFreq>
-            </params>```
 
-       - als de transmitter amplitude als ascii tekst in een private field is opgeslagen, dan kan een tekenreeks (pattern) gegeven worden waarachter het getal van de transmitter amplitude te vinden is (Siemens):
-            ```<params>
-                <TxAmpl>
-                    <field>Private_0029_1020</field>
-                    <type>char</type>
-                    <pattern>flReferenceAmplitude = </pattern>
-                </TxAmpl>
-                <TxFreq>
-                    <field>ImagingFrequency</field>
-                </TxFreq>
-            </params>```
+Als de transmitter amplitude is opgeslagen als getal, in een privé veld field, moet de veld naam en het type data gegeven worden. Het type moet een Matlab data type zijn. Voorbeeld van de configuratie voor een GE scanner:
 
-       - Het <type> mag achterwege gelaten worden voor standaard DICOM velden zoals ImagingFrequency.
-       - De transmitter frequentie is doorgaans te vinden in het standaard DICOM veld ImagingFrequency.
+```
+<params>
+  <TxAmpl>
+    <field>Private_0019_1094</field>
+    <type>int16</type>
+  </TxAmpl>
+  <TxFreq>
+    <field>ImagingFrequency</field>
+    </TxFreq>
+</params>
+```
 
- * Actielimieten zijn te definieren voor de volgende parameters
-  `<TxAmpl>`
-  `<TxFreq>`
+Als de transmitter amplitude als ascii tekst in een private field is opgeslagen, dan kan een tekenreeks (pattern) gegeven worden waarachter het getal van de transmitter amplitude te vinden is. Voorbeeld configuratie voor een Siemens scanner:
 
-WAD_MR_geomXY
-WAD_MR_geomZ
-WAD_MR_SNR
-WAD_MR_SNR_MultiChannel
-WAD_MR_B0_uniformity
+```
+<params>
+  <TxAmpl>
+    <field>Private_0029_1020</field>
+    <type>char</type>
+    <pattern>flReferenceAmplitude = </pattern>
+  </TxAmpl>
+  <TxFreq>
+    <field>ImagingFrequency</field>
+  </TxFreq>
+</params>
+```
+
+Het `<type>` mag achterwege gelaten worden voor standaard DICOM velden zoals ImagingFrequency.
+
+De transmitter frequentie is doorgaans te vinden in het standaard DICOM veld ImagingFrequency.
+
+
+   * Actielimieten `<limits>` zijn te definieren voor de volgende parameters
+
+`<TxAmpl>`
+`<TxFreq>`
+
+
+* **WAD_MR_geomXY**
+
+* **WAD_MR_geomZ**
+
+* **WAD_MR_SNR**
+
+* **WAD_MR_SNR_MultiChannel**
+
+* **WAD_MR_B0_uniformity**
