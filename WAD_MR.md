@@ -9,12 +9,20 @@ De analysemodule WAD_MR voor WAD software is bedoeld voor analyse van opnames va
 
 ## Functionele beschrijving
 ### WAD_MR_TxAmplFreq
-Deze actie haalt een aantal parameters uit de DICOM header, te weten de transmitter amplitude en frequentie. De beschikbaarheid van deze parameters hangt af van het merk MR scanner. In de configuratie file moet gedefinieerd staan welke DICOM velden voor Amplitude en Frequentie gebruikt moeten worden. Zie verder [hier](#configuratie-file).
+Deze actie haalt een aantal parameters uit de DICOM header, te weten de transmitter amplitude en frequentie. De beschikbaarheid van deze parameters hangt af van het merk MR scanner. In de configuratie file moet gedefinieerd staan welke DICOM velden voor Amplitude en Frequentie gebruikt moeten worden. Zie verder [hier](https://github.com/jpakuijer/WAD_AnalysisMatlab/wiki/WAD_MR#acties).
 
 _Beschrijving van de analyse_
 * Transmitter - Amplitude: bij GE en Siemens beschikbaar in een privé veld
 * Transmitter - Frequentie: beschikbaar in DICOM veld ImagingFrequency
 
+### WAD_MR_geomXY
+Deze actie berekent diameter in horizontale en verticale richting van een rond (of elliptisch) fantoom. De berekening bestaat uit de volgende stappen:
+
+
+### WAD_MR_geomZ
+### WAD_MR_SNR
+### WAD_MR_SNR_MultiChannel
+### WAD_MR_B0_uniformity
 
 
 ## Configuratie file
@@ -22,13 +30,38 @@ _Beschrijving van de analyse_
 * **WAD_MR_TxAmplFreq**
 
  * Parameters `<params>`
+       - als de transmitter amplitude is opgeslagen als getal, in een privé veld field (GE), provide the field name, and the data type:
+            ```<params>
+                <TxAmpl>
+                    <field>Private_0019_1094</field>
+                    <type>int16</type>
+                </TxAmpl>
+                <TxFreq>
+                    <field>ImagingFrequency</field>
+                </TxFreq>
+            </params>```
 
-  `<EI_field>` naam van het DICOM veld waar de Exposure Index uit gehaald moet worden. De naamgeving is die van de Matlab DICOM info structuur.
+       - als de transmitter amplitude als ascii tekst in een private field is opgeslagen, dan kan een tekenreeks (pattern) gegeven worden waarachter het getal van de transmitter amplitude te vinden is (Siemens):
+            ```<params>
+                <TxAmpl>
+                    <field>Private_0029_1020</field>
+                    <type>char</type>
+                    <pattern>flReferenceAmplitude = </pattern>
+                </TxAmpl>
+                <TxFreq>
+                    <field>ImagingFrequency</field>
+                </TxFreq>
+            </params>```
 
- * Actielimieten
-  `<xxx>`
-  `<ExposureIndex>`
-  `<ExposureTime>`
-  `<OrganDose>`
-  `<EntranceDose>`
-  `<kVp>`
+       - Het <type> mag achterwege gelaten worden voor standaard DICOM velden zoals ImagingFrequency.
+       - De transmitter frequentie is doorgaans te vinden in het standaard DICOM veld ImagingFrequency.
+
+ * Actielimieten zijn te definieren voor de volgende parameters
+  `<TxAmpl>`
+  `<TxFreq>`
+
+WAD_MR_geomXY
+WAD_MR_geomZ
+WAD_MR_SNR
+WAD_MR_SNR_MultiChannel
+WAD_MR_B0_uniformity
