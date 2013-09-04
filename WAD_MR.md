@@ -7,6 +7,9 @@ De analysemodule WAD_MR voor WAD software is bedoeld voor analyse van opnames va
 1. [WAD_MR_SNR_MultiChannel](WAD_MR#wad_mr_multichannel): SNR analyse per spoelelement voor phased array spoelen.
 1. [WAD_MR_B0_uniformity](WAD_MR#wad_mr_b0_uniformity): Uniformiteit van het statisch magneetveld.
 
+Verder bevat deze pagina informatie over de [WAD_MR configuratie file](WAD_MR#configuratie-file).
+
+
 ## Functionele beschrijving
 ### WAD_MR_TxAmplFreq
 Deze actie haalt een aantal parameters uit de DICOM header, te weten de transmitter amplitude en frequentie. De beschikbaarheid van deze parameters hangt af van het merk MR scanner. In de configuratie file moet gedefinieerd staan welke DICOM velden voor Amplitude en Frequentie gebruikt moeten worden. Zie verder [hier](WAD_MR#acties).
@@ -127,8 +130,14 @@ _Resultaten van de analyse_
 
 
 ### WAD_MR_SNR_MultiChannel
-### WAD_MR_B0_uniformity
+SNR berekend volgens WAD_MR_SNR, per spoel element van een phased array spoel. De spoel beelden moeten apart bewaard kunnen worden om deze berekening te maken, dit is alleen bij Siemens op een standaard manier mogelijk. Bij de andere fabrikanten is toegang tot Service of Research mode noodzakelijk. Actielimieten zijn momenteel niet mogelijk.
 
+### WAD_MR_B0_uniformity
+Berekening van uniformiteit van het B0 veld. Aangezien dit zeer fabrikant-specifiek is, zijn er implementaties per fabrikant gemaakt. In de configuratie file moet worden aangegeven welke "read" functie er gebruikt moet worden. Momenteel zijn geimplementeerd:
+* `PhilipsDoubleEcho` Voor product versie protocol gradient echo met 2 echo tijden, en fase beelden.
+* `SiemensPhaseDifference` Voor product versie B0-map, valt onder fMRI licensie. Let op dat de B0 map alleen met 2e orde shim mogelijk is (indien aanwezig) waardoor aanwezige verstoringen worden 'weggeshimt'.
+* `SiemensServiceStimEcho` Voor de service sequentie met stimulated echo's, dit geeft alleen een resultaat als beeld, maar geen getal.
+* `GE_VUMC_custom` Custom sequentie VUmc in research mode.
 
 ## Configuratie file
 ### Acties
@@ -250,3 +259,22 @@ _Resultaten van de analyse_
  * Actielimieten `<limits>` zijn niet mogelijk met WAD_MR_SNR_MultiChannel
 
 * **WAD_MR_B0_uniformity**
+
+Voorbeeld configuratie file voor Philips:
+
+```
+<action>
+    <!-- shim / B0 map -->
+    <name>WAD_MR_B0_uniformity</name>
+    <!-- series selectie -->
+    <!-- 1e serie heeft 2 magnitude beelden, 2e serie 1 fase beeld. Analyse op 1e serie -->
+    <match>ACR B0 MAP</match>
+    <match field="ImagesInSeries">4</match>
+    <!-- parameters -->
+    <params>
+	<!-- Vendor-specific import function for phase images. The actual Matlab function
+	naming gets a prefix "WAD_MR_B0_read". -->
+	<type>PhilipsDoubleEcho</type>
+    </params>
+</action>
+
