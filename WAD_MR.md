@@ -40,6 +40,66 @@ Op resultaten niveau 2 wordt een afbeelding gepresenteerd die de gefitte ellips 
 
 
 ### WAD_MR_geomZ
+Evaluate length of the ACR phantom in head-feet direction on mid-saggital slice (the actual length is 148 or 147.5 mm)
+
+Input: SAG series on ACR phantom, for best results rotate the image (in-plane rotation during slice planning) 2 to 5 degrees for edge pixel subsampling. Analysis is performed on first image in series
+
+This action consists of the following seven steps:
+
+1. Calculation of the row APPROXIMATELY centered in the middle of the phantom ("center row")
+   1. the image intensities along each row are summed
+   2. the gradient of summed intensities is calculated
+   3. the "upper row" is the max after multiplying the gradient with a function to find a positive step
+   4. the "lower row" is the min after multiplying the gradient with a function to fing a negative step
+   The "center row" will be used for
+   - help finding the "center column"
+   - for finding the precise edges a given distance interval above and below the "center row"
+     (to minimize the chance of detecting wrong edges)
+
+2. Calculation of the column APPROXIMATELY centered in the middle of the phantom ("center column")
+   It is used that a vertical "hole" aligned in the middle is present in the lower half of the phantom.
+   1. the image intensities below the "center row" along each column are summed 
+   2. the "center column" is the maximum after multiplying the summed
+      intensities with a function to find a symmetric minimum.
+   The "center column" will be used for horizontal cropping of the binary edge image.
+     
+3. Edge detection in horizontal direction.
+     All edges with a direction significantly different from vertical will be detected. 
+     The result is a binary image. 
+
+4. Cropping of the binary image in horizontal direction to the "center column" plus and minus 45 mm 
+     Cropping is done for two reasons:
+     1. A more unambiguous assignment of distance between edges in case these edges are curved.
+     2. In the upper left corner a second edge (few millimeter lower than "real" edge) might also be detected.
+        This unwanted edge can be aligned (towards the right) with the real edge in case this real edge is curved, 
+        giving rise to an unwanted peak in the Radon matrix.
+     The cropped region is visualized in the output by vertical blue lines.
+
+5. Radon transform.
+     Lines (or aligned line segments) in the cropped binary image are found by means of a Radon transform.
+
+6. Detection of two lines (or aligned line segments).
+     Hereafter, "shift" (either positive or negative) corresponds to the difference between 
+     the "center row" of the phantom and the center row of the image.
+     1. Most pronounced straight line (or aligned line segments), for which
+      - shortest distance between line and center pixel is between 65+shift and 85+shift mm
+      - the point along the line closest to the center pixel is ABOVE the center row of the phantom.
+     2. Most pronounced straight line (or aligned line segments), for which ("shift" has now opposite sign)
+      - shortest distance between line and center pixel is between 65+shift and 85+shift mm
+      - the point along the line closest to the center pixel is BELOW the center row of the phantom
+     The lines (corresponding to edges in the original image) are visualized in the output by red lines.
+
+7. Calculation of length of phantom. 
+     This length equals the sum of the two "shortest distances".
+     For parallel lines, this corresponds to the distance between the lines.
+     It is always a distance corresponding to a multiple of one pixel, also for rotated and curved edges. 
+     (this is a property of the Radon transform)
+     Each shortest distance (center pixel - edge) is visualized in the output by a red line.
+
+_Beschrijving van de analyse_
+* Geometrie Z - Lengte [mm]: lengte van het fantoom
+* Geometrie Z - Rotatie [graden]: in-plane rotatie van het fantoom (geen actie limiet)
+
 ### WAD_MR_SNR
 ### WAD_MR_SNR_MultiChannel
 ### WAD_MR_B0_uniformity
@@ -105,8 +165,7 @@ Op resultaten niveau 2 wordt een afbeelding gepresenteerd die de gefitte ellips 
 </params>
 ```
 
- * Actielimieten `<limits>` zijn te definieren voor de parameters '<diameterX_mm>' en '<diameterY_mm>'
-
+ * Actielimieten `<limits>` zijn te definieren voor de parameters `<diameterX_mm>` en `<diameterY_mm>`
 
 
 * **WAD_MR_geomZ**
