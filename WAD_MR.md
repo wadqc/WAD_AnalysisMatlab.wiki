@@ -63,11 +63,9 @@ This action consists of the following seven steps:
       intensities with a function to find a symmetric minimum.
    The "center column" will be used for horizontal cropping of the binary edge image.
      
-3. Edge detection in horizontal direction.
-     All edges with a direction significantly different from vertical will be detected. 
-     The result is a binary image. 
+3. Edge detection in horizontal direction, using an edge filter. The result is a gradient image. 
 
-4. Cropping of the binary image in horizontal direction to the "center column" plus and minus 45 mm 
+4. Cropping of the gradient image in horizontal direction to the "center column" plus and minus 45 mm 
      Cropping is done for two reasons:
      1. A more unambiguous assignment of distance between edges in case these edges are curved.
      2. In the upper left corner a second edge (few millimeter lower than "real" edge) might also be detected.
@@ -76,7 +74,7 @@ This action consists of the following seven steps:
      The cropped region is visualized in the output by vertical blue lines.
 
 5. Radon transform.
-     Lines (or aligned line segments) in the cropped binary image are found by means of a Radon transform.
+     Lines (or aligned line segments) in the cropped edge image are found by means of a Radon transform.
 
 6. Detection of two lines (or aligned line segments).
      Hereafter, "shift" (either positive or negative) corresponds to the difference between 
@@ -92,8 +90,8 @@ This action consists of the following seven steps:
 7. Calculation of length of phantom. 
      This length equals the sum of the two "shortest distances".
      For parallel lines, this corresponds to the distance between the lines.
-     It is always a distance corresponding to a multiple of one pixel, also for rotated and curved edges. 
-     (this is a property of the Radon transform)
+     The position of the maximum in the Radion transform is detected using the zero-crossing of the 
+     derivative. This allows (linear) interpolation.
      Each shortest distance (center pixel - edge) is visualized in the output by a red line.
 
 _Resultaten van de analyse_
