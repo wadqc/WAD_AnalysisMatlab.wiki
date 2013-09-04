@@ -277,4 +277,23 @@ Voorbeeld configuratie file voor Philips:
 	<type>PhilipsDoubleEcho</type>
     </params>
 </action>
+```
 
+Voorbeeld configuratie file voor Siemens (service STE):
+
+```
+<action>
+    <!-- shim / B0 map -->
+    <name>WAD_MR_B0_uniformity</name>
+    <!-- series selectie -->
+    <!-- 1e serie heeft 2 magnitude beelden, 2e serie 1 fase beeld. Analyse op 1e serie -->
+    <match>ACR B0 FIELD</match>
+    <!-- parameters -->
+    <params>
+	<!-- Vendor-specific import function for phase images. The actual Matlab function
+	naming gets a prefix "WAD_MR_B0_read". -->
+	<type>SiemensServiceStimEcho</type>
+    </params>
+</action>
+
+```
