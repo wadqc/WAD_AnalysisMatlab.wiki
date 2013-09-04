@@ -35,6 +35,7 @@ Deze actie berekent diameter in horizontale en verticale richting van een rond (
 _Beschrijving van de analyse_
 * Geometrie X - Diameter [mm]: horizontale diameter
 * Geometrie Y - Diameter [mm]: verticale diameter
+
 Op resultaten niveau 2 wordt een afbeelding gepresenteerd die de gefitte ellips toont.
 
 
@@ -49,9 +50,7 @@ Op resultaten niveau 2 wordt een afbeelding gepresenteerd die de gefitte ellips 
 * **WAD_MR_TxAmplFreq**
 
  * Parameters `<params>`
-
-Als de transmitter amplitude is opgeslagen als getal, in een privé veld field, moet de veld naam en het type data gegeven worden. Het type moet een Matlab data type zijn. Voorbeeld van de configuratie voor een GE scanner:
-
+ * Als de transmitter amplitude is opgeslagen als getal, in een privé veld field, moet de veld naam en het type data gegeven worden. Het type moet een Matlab data type zijn. Voorbeeld van de configuratie voor een GE scanner:
 ```
 <params>
   <TxAmpl>
@@ -64,8 +63,7 @@ Als de transmitter amplitude is opgeslagen als getal, in een privé veld field, 
 </params>
 ```
 
-Als de transmitter amplitude als ascii tekst in een private field is opgeslagen, dan kan een tekenreeks (pattern) gegeven worden waarachter het getal van de transmitter amplitude te vinden is. Voorbeeld configuratie voor een Siemens scanner:
-
+  * Als de transmitter amplitude als ascii tekst in een private field is opgeslagen, dan kan een tekenreeks (pattern) gegeven worden waarachter het getal van de transmitter amplitude te vinden is. Voorbeeld configuratie voor een Siemens scanner:
 ```
 <params>
   <TxAmpl>
@@ -79,20 +77,33 @@ Als de transmitter amplitude als ascii tekst in een private field is opgeslagen,
 </params>
 ```
 
-Het `<type>` mag achterwege gelaten worden voor standaard DICOM velden zoals ImagingFrequency.
-
-De transmitter frequentie is doorgaans te vinden in het standaard DICOM veld ImagingFrequency.
-
-
-   * Actielimieten `<limits>` zijn te definieren voor de volgende parameters
-
-`<TxAmpl>`
-`<TxFreq>`
+ * Het `<type>` mag achterwege gelaten worden voor standaard DICOM velden zoals ImagingFrequency.
+ * De transmitter frequentie is doorgaans te vinden in het standaard DICOM veld ImagingFrequency.
+ * Actielimieten `<limits>` zijn te definieren voor de parameters
+  `<TxAmpl>`
+  `<TxFreq>`
 
 
 * **WAD_MR_geomXY**
 
  * Parameters `<params>`
+```
+<params>
+    <!-- image nummer voor geometrie -->
+    <!-- toegestaan: <nummmer>, firstInSeries, lastInSeries -->
+    <image>7</image>
+    <!-- optie: interpolatie in beeld domein met factor 2-tot-de-macht <interpolPower> -->
+    <!-- default waarde is 1 -->
+    <!-- <interpolPower>1</interpolPower> -->
+    <!-- optie: exclusie van luchtbel in fit van ellips, gedefinieerd als hoek in graden
+    <!-- default waarde is 17 -->	    
+    <!-- <excludeAngle_deg>17</excludeAngle_deg> -->
+    <!-- optie: exclusie van pixels op afstand van de gefitte ellips, bij 2e en 3e iteratie -->
+    <!-- default waardes zijn resp 20 en 10 -->
+    <!-- <excludedst2_pix>20</excludedst2_pix> -->
+    <!-- <excludedst3_pix>10</excludedst3_pix> -->
+</params>
+```
 
 
 
