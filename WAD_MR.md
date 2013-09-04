@@ -85,13 +85,13 @@ This action consists of the following seven steps:
      2. Most pronounced straight line (or aligned line segments), for which ("shift" has now opposite sign)
       - shortest distance between line and center pixel is between 65+shift and 85+shift mm
       - the point along the line closest to the center pixel is BELOW the center row of the phantom
+     The position of the maximum in the Radion transform is detected using the zero-crossing of the 
+     derivative. This allows (linear) interpolation.
      The lines (corresponding to edges in the original image) are visualized in the output by red lines.
 
 7. Calculation of length of phantom. 
      This length equals the sum of the two "shortest distances".
      For parallel lines, this corresponds to the distance between the lines.
-     The position of the maximum in the Radion transform is detected using the zero-crossing of the 
-     derivative. This allows (linear) interpolation.
      Each shortest distance (center pixel - edge) is visualized in the output by a red line.
 
 _Resultaten van de analyse_
@@ -169,6 +169,10 @@ Op resultaten niveau 2 worden 2 afbeeldingen getoond waarmee te controleren is o
 
 
 * **WAD_MR_geomZ**
+
+ * Parameters `<params>`: none (note: `<params>` needs to be defined, but it is an empty field)
+ * Actielimieten `<limits>` is te definieren voor de parameter `<lengthZ_mm>`
+
 
 * **WAD_MR_SNR**
 
