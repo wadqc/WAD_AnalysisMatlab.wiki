@@ -9,11 +9,9 @@ De analysemodule WAD_MR voor WAD software is bedoeld voor analyse van opnames va
 
 ## Functionele beschrijving
 ### WAD_MR_TxAmplFreq
-Deze actie haalt een aantal parameters uit de DICOM header, te weten de transmitter amplitude en frequentie. De beschikbaarheid van deze parameters hangt af van het merk MR scanner.
+Deze actie haalt een aantal parameters uit de DICOM header, te weten de transmitter amplitude en frequentie. De beschikbaarheid van deze parameters hangt af van het merk MR scanner. In de configuratie file moet gedefinieerd staan welke DICOM velden voor Amplitude en Frequentie gebruikt moeten worden.
 
 _Beschrijving van de analyse_
-* AEC - Exposure [mAs]: uit DICOM veld ExposureInuAs, of als dat niet gedefinieerd is: Exposure
-* AEC - Exposure Index: DICOM veld te configureren (configuratie file, zie hieronder)
-* AEC - Exposure Time: uit DICOM veld ExposureTime
-* AEC - Organ Dose: uit DICOM veld OrganDose
-* AEC - Entrance Dose [mGy]: uit DICOM veld EntranceDoseInmGy
+* Transmitter - Amplitude: bij GE en Siemens beschikbaar in een privé veld
+* Transmitter - Frequentie: beschikbaar in DICOM veld ImagingFrequency
+
