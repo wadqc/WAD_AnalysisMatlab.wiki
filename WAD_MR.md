@@ -11,7 +11,7 @@ De analysemodule WAD_MR voor WAD software is bedoeld voor analyse van opnames va
 ### WAD_MR_TxAmplFreq
 Deze actie haalt een aantal parameters uit de DICOM header, te weten de transmitter amplitude en frequentie. De beschikbaarheid van deze parameters hangt af van het merk MR scanner. In de configuratie file moet gedefinieerd staan welke DICOM velden voor Amplitude en Frequentie gebruikt moeten worden. Zie verder [hier](https://github.com/jpakuijer/WAD_AnalysisMatlab/wiki/WAD_MR#acties).
 
-_Beschrijving van de analyse_
+_Resultaten van de analyse_
 * Transmitter - Amplitude: bij GE en Siemens beschikbaar in een privé veld
 * Transmitter - Frequentie: beschikbaar in DICOM veld ImagingFrequency
 
@@ -32,7 +32,7 @@ Deze actie berekent diameter in horizontale en verticale richting van een rond (
    parameters are configurable.
 1. repeat steps 3 and 4 twice (three iterations in total)
 
-_Beschrijving van de analyse_
+_Resultaten van de analyse_
 * Geometrie X - Diameter [mm]: horizontale diameter
 * Geometrie Y - Diameter [mm]: verticale diameter
 
@@ -96,9 +96,11 @@ This action consists of the following seven steps:
      (this is a property of the Radon transform)
      Each shortest distance (center pixel - edge) is visualized in the output by a red line.
 
-_Beschrijving van de analyse_
+_Resultaten van de analyse_
 * Geometrie Z - Lengte [mm]: lengte van het fantoom
 * Geometrie Z - Rotatie [graden]: in-plane rotatie van het fantoom (geen actie limiet)
+
+Op resultaten niveau 2 worden 2 afbeeldingen getoond waarmee te controleren is of de analyse goed is verlopen: een edge beeld en het normale beeld, beiden met daarop de gefitte rand in rood, en de indicatie welk deel van de rand gefit is in blauw.
 
 ### WAD_MR_SNR
 ### WAD_MR_SNR_MultiChannel
