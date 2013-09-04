@@ -9,7 +9,7 @@ De analysemodule WAD_MR voor WAD software is bedoeld voor analyse van opnames va
 
 ## Functionele beschrijving
 ### WAD_MR_TxAmplFreq
-Deze actie haalt een aantal parameters uit de DICOM header, te weten de transmitter amplitude en frequentie. De beschikbaarheid van deze parameters hangt af van het merk MR scanner. In de configuratie file moet gedefinieerd staan welke DICOM velden voor Amplitude en Frequentie gebruikt moeten worden. Zie verder [hier](https://github.com/jpakuijer/WAD_AnalysisMatlab/wiki/WAD_MR#acties).
+Deze actie haalt een aantal parameters uit de DICOM header, te weten de transmitter amplitude en frequentie. De beschikbaarheid van deze parameters hangt af van het merk MR scanner. In de configuratie file moet gedefinieerd staan welke DICOM velden voor Amplitude en Frequentie gebruikt moeten worden. Zie verder [hier](WAD_MR#acties).
 
 _Resultaten van de analyse_
 * Transmitter - Amplitude: bij GE en Siemens beschikbaar in een privé veld
@@ -40,7 +40,7 @@ Op resultaten niveau 2 wordt een afbeelding gepresenteerd die de gefitte ellips 
 
 
 ### WAD_MR_geomZ
-Evaluate length of the ACR phantom in head-feet direction on mid-saggital slice (the actual length is 148 or 147.5 mm)
+This action evaluates the length of the ACR phantom in head-feet direction on mid-saggital slice (the actual length is 148 or 147.5 mm)
 
 Input: SAG series on ACR phantom, for best results rotate the image (in-plane rotation during slice planning) 2 to 5 degrees for edge pixel subsampling. Analysis is performed on first image in series
 
@@ -101,6 +101,26 @@ _Resultaten van de analyse_
 Op resultaten niveau 2 worden 2 afbeeldingen getoond waarmee te controleren is of de analyse goed is verlopen: een edge beeld en het normale beeld, beiden met daarop de gefitte rand in rood, en de indicatie welk deel van de rand gefit is in blauw.
 
 ### WAD_MR_SNR
+Deze actie berekent SNR, ghosting en signaal (B1) uniformiteit.
+
+* SNR
+SNR wordt berekend door de gemiddelde waarde van het signaal S van een grote ROI in het fantoom te delen door de SD van een ROI in de achtergrond. De SD wordt berekend over alle pixels die binnen de 4 ROI's buiten het fantoom liggen, in de hoeken van het beeld. De berekende ratio S/SD wordt met een factor 0.655 vermenigvuldigd om te corrigeren voor het feit dat er een magnitude beeld gebruikt wordt. Dus: SNR = 0.655 * S/SD. De fantoom ROI grootte, en de achtergrond ROI grootte en positie is configureerbaar.
+
+* Ghosting
+Voor de berekening van ghosting G wordt de ACR definitie aangehouden:  
+G = 100% * ( Sghost - Sbckg ) / (2.0 * S)  
+Waarbij Sghost de gemidddelde signaal is over de ghost ROI (rechthoekig, naast fantoom), van de twee ROI's aan beide zijden van het fantoom wordt het hoogste signaal genomen. Sbckg is het gemiddelde signaal van de ROI's in de 4 hoeken van het beeld, en S is het signaal in het fantoom.
+
+* Signaal (B1) uniformiteit
+Voor de signaal uniformiteit U wordt ook de ACR definitie aangehouden. Gezocht wordt naar de maximale (Smax) en minimale (Smin) signaalwaarde binnen een kleine ROI (grootte 1/10 van de fantoom ROI), waarbij het zoekgebied zich beperkt tot de fantoom ROI.  
+U = 100% * (1 - (Smax - Smin) / (Smax + Smin) )  
+
+
+_Resultaten van de analyse_
+* Geometrie Z - Lengte [mm]: lengte van het fantoom
+* Geometrie Z - Rotatie [graden]: in-plane rotatie van het fantoom (geen actie limiet)
+
+
 ### WAD_MR_SNR_MultiChannel
 ### WAD_MR_B0_uniformity
 
@@ -170,8 +190,8 @@ Op resultaten niveau 2 worden 2 afbeeldingen getoond waarmee te controleren is o
 
 * **WAD_MR_geomZ**
 
- * Parameters `<params>`: none (note: `<params>` needs to be defined, but it is an empty field)
- * Actielimieten `<limits>` is te definieren voor de parameter `<lengthZ_mm>`
+ * Parameters `<params>`: geen (opmerking: het `<params>` moet wel gedefinieerd zijn, maar mag leeg blijven)
+ * Actielimieten `<limits>` zijn te definieren voor de parameter `<lengthZ_mm>`
 
 
 * **WAD_MR_SNR**
