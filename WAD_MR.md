@@ -94,16 +94,18 @@ Op resultaten niveau 2 wordt een afbeelding gepresenteerd die de gefitte ellips 
     <image>7</image>
     <!-- optie: interpolatie in beeld domein met factor 2-tot-de-macht <interpolPower> -->
     <!-- default waarde is 1 -->
-    <!-- <interpolPower>1</interpolPower> -->
+    <interpolPower>1</interpolPower>
     <!-- optie: exclusie van luchtbel in fit van ellips, gedefinieerd als hoek in graden
     <!-- default waarde is 17 -->	    
-    <!-- <excludeAngle_deg>17</excludeAngle_deg> -->
+    <excludeAngle_deg>17</excludeAngle_deg>
     <!-- optie: exclusie van pixels op afstand van de gefitte ellips, bij 2e en 3e iteratie -->
     <!-- default waardes zijn resp 20 en 10 -->
-    <!-- <excludedst2_pix>20</excludedst2_pix> -->
-    <!-- <excludedst3_pix>10</excludedst3_pix> -->
+    <excludedst2_pix>20</excludedst2_pix>
+    <excludedst3_pix>10</excludedst3_pix>
 </params>
 ```
+
+ * Actielimieten `<limits>` zijn te definieren voor de parameters '<diameterX_mm>' en '<diameterY_mm>'
 
 
 
