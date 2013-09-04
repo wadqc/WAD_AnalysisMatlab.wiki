@@ -222,7 +222,7 @@ _Resultaten van de analyse_
 </params>
 ```
 
- * Actielimieten `<limits>` zijn te definieren voor de parameters `<SNR>` `<ghostRow_percent>` ` `<ghostCol_percent>` `<imageUniformity_percent>`
+ * Actielimieten `<limits>` zijn te definieren voor de parameters `<SNR>` `<ghostRow_percent>` `<ghostCol_percent>` `<imageUniformity_percent>`
 
 
 * **WAD_MR_SNR_MultiChannel**
