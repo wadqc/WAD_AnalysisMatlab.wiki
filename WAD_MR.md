@@ -104,7 +104,9 @@ Op resultaten niveau 2 worden 2 afbeeldingen getoond waarmee te controleren is o
 Deze actie berekent SNR, ghosting en signaal (B1) uniformiteit.
 
 * SNR
-SNR wordt berekend door de gemiddelde waarde van het signaal S van een grote ROI in het fantoom te delen door de SD van een ROI in de achtergrond. De SD wordt berekend over alle pixels die binnen de 4 ROI's buiten het fantoom liggen, in de hoeken van het beeld. De berekende ratio S/SD wordt met een factor 0.655 vermenigvuldigd om te corrigeren voor het feit dat er een magnitude beeld gebruikt wordt. Dus: SNR = 0.655 * S/SD. De fantoom ROI grootte, en de achtergrond ROI grootte en positie is configureerbaar.
+SNR wordt berekend door de gemiddelde waarde van het signaal S van een grote ROI in het fantoom te delen door de SD van een ROI in de achtergrond. De SD wordt berekend over alle pixels die binnen de 4 ROI's buiten het fantoom liggen, in de hoeken van het beeld. De berekende ratio S/SD wordt met een factor 0.655 vermenigvuldigd om te corrigeren voor het feit dat er een magnitude beeld gebruikt wordt. Dus:  
+SNR = 0.655 * S/SD  
+De fantoom ROI grootte, en de achtergrond ROI grootte en positie zijn configureerbaar.
 
 * Ghosting
 Voor de berekening van ghosting G wordt de ACR definitie aangehouden:  
@@ -117,8 +119,11 @@ U = 100% * (1 - (Smax - Smin) / (Smax + Smin) )
 
 
 _Resultaten van de analyse_
-* Geometrie Z - Lengte [mm]: lengte van het fantoom
-* Geometrie Z - Rotatie [graden]: in-plane rotatie van het fantoom (geen actie limiet)
+* Combined coils - SNR: SNR
+* Row - Ghosting [%]: ghosting in horizontale richting
+* Col - Ghosting [%]: ghosting in horizontale richting
+* Fasecoderingsrichting: uit DICOM header, informatie voor interpretatie van ghosting.
+* Image - Uniformity [%]: uniformiteit
 
 
 ### WAD_MR_SNR_MultiChannel
