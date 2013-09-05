@@ -279,7 +279,7 @@ Voorbeeld configuratie file voor Philips:
 </action>
 ```
 
-Voorbeeld configuratie file voor Siemens (service STE):
+Voorbeeld configuratie file voor Siemens (service STE sequentie):
 
 ```
 <action>
@@ -296,4 +296,24 @@ Voorbeeld configuratie file voor Siemens (service STE):
     </params>
 </action>
 
+```
+
+Voorbeeld configuratie file voor Siemens (fMRI fieldmap sequentie):
+
+```
+<action>
+    <!-- shim / B0 map -->
+    <name>WAD_MR_B0_uniformity</name>
+    <!-- series selectie -->
+    <!-- 1e serie heeft 2 magnitude beelden, 2e serie 1 fase beeld. Analyse op 1e serie -->
+    <match>ACR B0 MAP</match>
+    <match field="ImagesInSeries">2</match>
+    <match type="DICOM" field="SequenceName">*fm2d2</match>
+    <!-- parameters -->
+    <params>
+	<!-- Vendor-specific import function for phase images. The actual Matlab function
+	naming gets a prefix "WAD_MR_B0_read". -->
+	<type>SiemensPhaseDifference</type>
+    </params>
+</action>
 ```
