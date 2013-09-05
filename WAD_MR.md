@@ -7,7 +7,7 @@ De analysemodule WAD_MR voor WAD software is bedoeld voor analyse van opnames va
 1. [WAD_MR_SNR_MultiChannel](WAD_MR#wad_mr_multichannel): SNR analyse per spoelelement voor phased array spoelen.
 1. [WAD_MR_B0_uniformity](WAD_MR#wad_mr_b0_uniformity): Uniformiteit van het statisch magneetveld.
 
-Verder bevat deze pagina informatie over de [WAD_MR configuratie file](WAD_MR#configuratie-file).
+Verder bevat deze pagina informatie over de [WAD_MR configuratie file](WAD_MR#configuratie-file), en een [voorbeeld](WAD_MR#voorbeeld-configuratie-file) configuratie file.
 
 
 ## Functionele beschrijving
@@ -259,7 +259,7 @@ Berekening van uniformiteit van het B0 veld. Aangezien dit zeer fabrikant-specif
  * Actielimieten `<limits>` zijn niet mogelijk met WAD_MR_SNR_MultiChannel
 
 * **WAD_MR_B0_uniformity**
-Voorbeeld configuratie file voor Philips:
+Voorbeeld configuratie van B0 uniformiteitsanalyse voor Philips:
 ```
 <action>
     <!-- shim / B0 map -->
@@ -276,7 +276,7 @@ Voorbeeld configuratie file voor Philips:
     </params>
 </action>
 ```
-Voorbeeld configuratie file voor Siemens (service STE sequentie):
+Voorbeeld configuratie van B0 uniformiteitsanalyse voor Siemens (service STE sequentie):
 ```
 <action>
     <!-- shim / B0 map -->
@@ -292,7 +292,7 @@ Voorbeeld configuratie file voor Siemens (service STE sequentie):
     </params>
 </action>
 ```
-Voorbeeld configuratie file voor Siemens (fMRI fieldmap sequentie):
+Voorbeeld configuratie van B0 uniformiteitsanalyse voor Siemens (fMRI fieldmap sequentie):
 ```
 <action>
     <!-- shim / B0 map -->
