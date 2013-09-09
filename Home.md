@@ -15,6 +15,8 @@ Benodigde Matlab licensies
 1. Image Processing Toolbox
 1. Curve Fitting Toolbox (alleen voor fMRI_Weisskoff test)
 
+Compiler opties: voeg de map waar de actie functies in staan (met naam overeenkomstig de actie naam in de configuratie file) toe bij 'shared resources and helper files', dit komt overeen met de -a optie op de command line. Verder moeten de mappen WAD en xml_io_tools in het Matlab path staan.
+
 Informatie
 
 1. ToDo: WAD concept
