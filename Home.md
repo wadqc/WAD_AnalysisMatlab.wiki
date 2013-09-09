@@ -10,4 +10,8 @@ Voor de WAD software is een executable file nodig. Om Matlab broncode (m-files) 
 1. [WAD_MR: MRI](wiki/WAD_MR)
 
 ### Voor ontwikkelaars van analyse modules
+Benodigde Matlab licensies:
+1. Image Processing Toolbox
+1. Curve Fitting Toolbox (alleen voor fMRI_Weisskoff test)
+
 1. ToDo: WAD concept
