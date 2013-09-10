@@ -330,10 +330,6 @@ Onderstaand een configuratie file voor een GE scanner
     <!-- versie / datum -->
     <version>20120802</version>
     
-    <!-- DICOM veld (Matlab benaming!) waarvan inhoud naar rapportage gekopieerd wordt,
-         en op de MRI bij patient registratie kan worden ingevuld, bijvoorbeeld "na onderhoud" -->
-    <autoCommentField>AdditionalPatientHistory</autoCommentField>
-    
     <!-- Logfile verbose options -->
     <logverbose>
 	<!-- mode: 0 = quiet, 1 = to logfile, 2 = to screen, 3 = to log + screen -->
@@ -368,6 +364,17 @@ Onderstaand een configuratie file voor een GE scanner
 	<name>WAD_MR_TxAmplFreq</name>
 	<!-- series selectie -->
 	<match>ACR TRA T1</match>
+	<!-- auto comment field -->
+	<autoComment>
+	    <description>QC Study Comment</description>
+	    <field>AdditionalPatientHistory</field>
+	    <level>1</level>
+	</autoComment>
+	<autoComment>
+	    <description>Scanner Software Version</description>
+	    <field>SoftwareVersion</field>
+	    <level>2</level>
+	</autoComment>
 	<!-- parameters -->
 	<params>
 	    <!-- scanner-specifieke DICOM info -->
