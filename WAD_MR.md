@@ -9,6 +9,7 @@ De analysemodule WAD_MR voor WAD software is bedoeld voor analyse van opnames va
 
 Verder bevat deze pagina informatie over de [WAD_MR configuratie file](WAD_MR#configuratie-file), en een [voorbeeld](WAD_MR#voorbeeld-configuratie-file) configuratie file.
 
+Voor een beschrijving van het scanprotocol zie WAD protocol MRI (te downloaden van DocMan op www.nvkf.nl).
 
 ## Functionele beschrijving
 ### WAD_MR_TxAmplFreq
