@@ -333,7 +333,7 @@ Onderstaand een configuratie file voor een GE scanner
     <description>WAD MR configuratie voor GE scanners</description>
 
     <!-- versie / datum -->
-    <version>20120802</version>
+    <version>v1.1 / 20131127</version>
     
     <!-- Logfile verbose options -->
     <logverbose>
