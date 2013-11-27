@@ -154,7 +154,7 @@ Berekening van uniformiteit van het B0 veld. Aangezien dit zeer fabrikant-specif
   </TxAmpl>
   <TxFreq>
     <field>ImagingFrequency</field>
-    <!-- Optional field to set reference frequency in MHz -->
+    <!-- Option to set reference frequency in MHz -->
     <!-- <f0_MHz>127.0</f0_MHz> -->
   </TxFreq>
 </params>
@@ -170,6 +170,8 @@ Berekening van uniformiteit van het B0 veld. Aangezien dit zeer fabrikant-specif
   </TxAmpl>
   <TxFreq>
     <field>ImagingFrequency</field>
+    <!-- Option to set reference frequency in MHz -->
+    <!-- <f0_MHz>127.0</f0_MHz> -->
   </TxFreq>
 </params>
 ```
