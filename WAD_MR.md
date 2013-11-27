@@ -17,7 +17,7 @@ Deze actie haalt een aantal parameters uit de DICOM header, te weten de transmit
 
 _Resultaten van de analyse_
 * Transmitter - Amplitude: bij GE en Siemens beschikbaar in een privé veld
-* Transmitter - Frequentie: beschikbaar in DICOM veld ImagingFrequency
+* Transmitter - Freq Offset: wordt overgenomen uit DICOM veld ImagingFrequency (configureerbaar). Transmitter frequentie wordt gepresenteerd als verschil met een referentie frequentie, indien niet geconfigureerd wordt deze berekend uit de veldsterkte (DICOM veld MagneticFieldStrength).
 
 ### WAD_MR_geomXY
 Deze actie berekent diameter in horizontale en verticale richting van een rond (of elliptisch) fantoom. Alleen beelden zonder enige objecten in het fantoom zijn geschikt voor deze actie. De berekening bestaat uit de volgende stappen:
@@ -385,6 +385,8 @@ Onderstaand een configuratie file voor een GE scanner
 	    </TxAmpl>
 	    <TxFreq>
 		<field>ImagingFrequency</field>
+		<!-- Optional field to set reference frequency in MHz -->
+		<!-- <f0_MHz>127.0</f0_MHz> -->
 	    </TxFreq>
 	</params>
 	<limits>
