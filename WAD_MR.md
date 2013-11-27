@@ -333,7 +333,7 @@ Onderstaand een configuratie file voor een GE scanner
     <description>WAD MR configuratie voor GE scanners</description>
 
     <!-- versie / datum -->
-    <version>v1.1 / 20131127</version>
+    <version>1.1.0 / 20131126</version>
     
     <!-- Logfile verbose options -->
     <logverbose>
@@ -343,8 +343,118 @@ Onderstaand een configuratie file voor een GE scanner
 	<level>1</level>
     </logverbose>
 
+
+
+    <!-- *** ACTIELIMIETEN *** -->
+
+    <!-- TRANSMITTER -->
+    <grens>
+        <!-- AMPLITUDE: 105 +/- 15% en 30% -->
+	<omschrijving>Transmitter</omschrijving>
+	<grootheid>Amplitude</grootheid>
+	<grens_relatief_referentie>105</grens_relatief_referentie>
+	<grens_relatief_kritisch>30%</grens_relatief_kritisch>
+	<grens_relatief_acceptabel>15%</grens_relatief_acceptabel>
+    </grens>
+    <grens>
+        <!-- FREQUENCY: 0.001% en 0.0005% equivalent aan 635 en 1270 Hz @ 127 MHz -->
+	<omschrijving>Transmitter</omschrijving>
+	<grootheid>Freq Offset</grootheid>
+	<eenheid>Hz</eenheid>
+	<grens_relatief_referentie>34820</grens_relatief_referentie>
+	<grens_relatief_kritisch>1270</grens_relatief_kritisch>
+	<grens_relatief_acceptabel>635</grens_relatief_acceptabel>
+    </grens>
+
+    <!-- GEOMETRIE -->
+    <grens>
+        <!-- GEOMETRIE X voor ACR phantom: 190 +/- 1.0 and 1.5 mm -->
+	<omschrijving>Geometrie X</omschrijving>
+	<grootheid>Diameter</grootheid>
+	<eenheid>mm</eenheid>
+	<grens_relatief_referentie>190.0</grens_relatief_referentie>
+	<grens_relatief_kritisch>1.5</grens_relatief_kritisch>
+	<grens_relatief_acceptabel>1.0</grens_relatief_acceptabel>
+    </grens>
+    <grens>
+        <!-- GEOMETRIE Y voor ACR phantom: 190 +/- 1.0 and 1.5 mm -->
+	<omschrijving>Geometrie Y</omschrijving>
+	<grootheid>Diameter</grootheid>
+	<eenheid>mm</eenheid>
+	<grens_relatief_referentie>190.0</grens_relatief_referentie>
+	<grens_relatief_kritisch>1.5</grens_relatief_kritisch>
+	<grens_relatief_acceptabel>1.0</grens_relatief_acceptabel>
+    </grens>
+    <grens>
+        <!-- GEOMETRIE Z voor ACR phantom: 147.5 +/- 1.0 and 1.5 mm -->
+	<omschrijving>Geometrie Z</omschrijving>
+	<grootheid>Lengte</grootheid>
+	<eenheid>mm</eenheid>
+	<grens_relatief_referentie>147.5</grens_relatief_referentie>
+	<grens_relatief_kritisch>1.5</grens_relatief_kritisch>
+	<grens_relatief_acceptabel>1.0</grens_relatief_acceptabel>
+    </grens>
+    <!-- no action limits for rotationSAG_deg -->
+
+    <!-- SNR / Ghosting / Image uniformity -->
+    <grens>
+	<!-- SNR Combined Coils: +/- 10% and 20% -->
+        <grootheid>SNR</grootheid>
+	<omschrijving>Combined coils</omschrijving>
+	<grens_relatief_referentie>580</grens_relatief_referentie>
+	<grens_relatief_kritisch>20%</grens_relatief_kritisch>
+	<grens_relatief_acceptabel>10%</grens_relatief_acceptabel>
+   </grens>   
+   <grens>
+	<!-- GHOSTING: max 0.5 en 1.0 % -->
+	<grootheid>Ghosting</grootheid>
+	<eenheid>%</eenheid>
+	<omschrijving>Row</omschrijving>
+	<grens_acceptabel_onder>0</grens_acceptabel_onder>
+	<grens_acceptabel_boven>0.5</grens_acceptabel_boven>
+	<grens_kritisch_onder>0</grens_kritisch_onder>
+	<grens_kritisch_boven>1</grens_kritisch_boven>
+   </grens>
+   <grens>
+	<!-- GHOSTING: max 0.5 en 1.0 % -->
+	<grootheid>Ghosting</grootheid>
+	<eenheid>%</eenheid>
+	<omschrijving>Col</omschrijving>
+	<grens_acceptabel_onder>0</grens_acceptabel_onder>
+	<grens_acceptabel_boven>0.5</grens_acceptabel_boven>
+	<grens_kritisch_onder>0</grens_kritisch_onder>
+	<grens_kritisch_boven>1</grens_kritisch_boven>
+    </grens>
+    <grens>
+	<!-- UNIFORMITEIT: 3% en 6% -->
+	<grootheid>Uniformity</grootheid>
+	<eenheid>%</eenheid>
+	<omschrijving>Image</omschrijving>
+	<grens_relatief_referentie>80</grens_relatief_referentie>
+	<grens_relatief_kritisch>6%</grens_relatief_kritisch>
+	<grens_relatief_acceptabel>3%</grens_relatief_acceptabel>
+    </grens>
+
+    <!-- B0 UNIFORMITY: max 1.5 en 2.0 ppm -->
+    <grens>
+	<grootheid>Uniformity</grootheid>
+	<eenheid>ppm</eenheid>
+	<omschrijving>B0</omschrijving>
+	<grens_acceptabel_onder>0</grens_acceptabel_onder>
+	<grens_acceptabel_boven>1.5</grens_acceptabel_boven>
+	<grens_kritisch_onder>0</grens_kritisch_onder>
+	<grens_kritisch_boven>2</grens_kritisch_boven>
+    </grens>
+
+
+
+
+
+
+    <!-- *** ACTIES *** -->
+
 <!--
-    Lijst van analyses
+    Lijst van analyses (acties)
     De configuratie is per Matlab functie:
     - <name> naam van de Matlab functie (zie documentatie voor valide funties)
     - <match> series description: indien gelijk wordt de functie gestart
@@ -354,14 +464,8 @@ Onderstaand een configuratie file voor een GE scanner
       <match type="DICOM" field="SequenceName"> DICOM veld inhoud: indien gelijk wordt de functie gestart
       Valide "DCM4CHEE" velden (uit de DCM4CHEE database) zijn SeriesDescription en ImagesInSeries (aantal beelden in serie).
       NB: test op DICOM veld is trager dan "interne" velden.
+    - optioneel: <autoComment> kopieer een tekst of float DICOM veld naar resultaten, bijv StudyComment
     - optioneel: <params> configuratie parameters per funtie
-    - optioneel: <limits> actielimieten per resultaat
--->
-
-<!--
-    Action limits should go to webinterface in a future version
-    For now, the action limits are configured here and passed together with test results
-    Limits are organized per action submodule.
 -->
 
     <action>
@@ -389,56 +493,17 @@ Onderstaand een configuratie file voor een GE scanner
 	    </TxAmpl>
 	    <TxFreq>
 		<field>ImagingFrequency</field>
-		<!-- Optional field to set reference frequency in MHz -->
+		<!-- Optional: set reference frequency in MHz -->
 		<!-- <f0_MHz>127.0</f0_MHz> -->
 	    </TxFreq>
 	</params>
-	<limits>
-	    <TxAmpl>
-		<acceptable>
-		    <lower>107.00</lower>
-		    <upper>145.00</upper>
-		</acceptable>
-		<critical>		
-		    <lower>88.00</lower>
-		    <upper>164.00</upper>
-		</critical>
-	    </TxAmpl>
-	    <TxFreq>
-	    <!-- Transmitter frequency should be a running average, not fixed values!
-		 The magnet will slowly ramp down ~500Hz/year or so -->
-		<acceptable>
-		    <lower>127.7620</lower>
-		    <upper>127.7630</upper>
-		</acceptable>
-		<critical>		
-		    <lower>127.7640</lower>
-		    <upper>127.7610</upper>
-		</critical>
-	    </TxFreq>
-	</limits>
     </action>
     
     <action>
-	<!-- Geometry Z-axis: lenght of ACR phantom -->
+	<!-- Geometry Z-axis: length of ACR phantom -->
 	<name>WAD_MR_geomZ</name>
 	<!-- series selectie -->
 	<match>ACR SAG LOC</match>
-	<!-- parameters -->
-	<params></params>
-	<limits>
-	    <lengthZ_mm>
-		<acceptable>
-		    <lower>146.50</lower>
-		    <upper>148.50</upper>
-		</acceptable>
-		<critical>		
-		    <lower>146.00</lower>
-		    <upper>149.00</upper>
-		</critical>
-	    </lengthZ_mm>
-	    <!-- no action limits for rotationSAG_deg -->
-	</limits>
     </action>
 
     <action>
@@ -454,7 +519,7 @@ Onderstaand een configuratie file voor een GE scanner
 	    <!-- optie: interpolatie in beeld domein met factor 2-tot-de-macht <interpolPower> -->
 	    <!-- default waarde is 1 -->
 	    <!-- <interpolPower>1</interpolPower> -->
-	    <!-- optie: exclusie van luchtbel in fit van ellips, gedefinieerd als hoek in graden
+	    <!-- optie: exclusie van luchtbel in fit van ellips, gedefinieerd als hoek in graden -->
 	    <!-- default waarde is 17 -->	    
 	    <!-- <excludeAngle_deg>17</excludeAngle_deg> -->
 	    <!-- optie: exclusie van pixels op afstand van de gefitte ellips, bij 2e en 3e iteratie -->
@@ -462,28 +527,6 @@ Onderstaand een configuratie file voor een GE scanner
 	    <!-- <excludedst2_pix>20</excludedst2_pix> -->
 	    <!-- <excludedst3_pix>10</excludedst3_pix> -->
 	</params>
-	<limits>
-	    <diameterX_mm>
-		<acceptable>
-		    <lower>189.00</lower>
-		    <upper>191.00</upper>
-		</acceptable>
-		<critical>		
-		    <lower>188.50</lower>
-		    <upper>191.50</upper>
-		</critical>
-	    </diameterX_mm>
-	    <diameterY_mm>
-		<acceptable>
-		    <lower>189.00</lower>
-		    <upper>191.00</upper>
-		</acceptable>
-		<critical>		
-		    <lower>188.50</lower>
-		    <upper>191.50</upper>
-		</critical>
-	    </diameterY_mm>
-	</limits>
     </action>
 
     <action>
@@ -510,48 +553,6 @@ Onderstaand een configuratie file voor een GE scanner
 	    <ROIradius>75</ROIradius>
 	    <!-- overige opties: zie WAD_MR_geomXY deze kunnen hier ook gebruikt worden -->
 	</params>
-	<limits>
-	    <SNR>
-		<acceptable>
-		    <lower>553.00</lower>
-		    <upper>675.00</upper>
-		</acceptable>
-		<critical>		
-		    <lower>491.00</lower>
-		    <upper>737.00</upper>
-		</critical>
-	    </SNR>
-	    <ghostRow_percent>
-		<acceptable>
-		    <lower>0</lower>
-		    <upper>0.5</upper>
-		</acceptable>
-		<critical>		
-		    <lower>0</lower>
-		    <upper>1.0</upper>
-		</critical>
-	    </ghostRow_percent>
-	    <ghostCol_percent>
-		<acceptable>
-		    <lower>0</lower>
-		    <upper>0.5</upper>
-		</acceptable>
-		<critical>		
-		    <lower>0</lower>
-		    <upper>1.0</upper>
-		</critical>
-	    </ghostCol_percent>
-	    <imageUniformity_percent>
-		<acceptable>
-		    <lower>81.60</lower>
-		    <upper>86.60</upper>
-		</acceptable>
-		<critical>		
-		    <lower>79.10</lower>
-		    <upper>89.20</upper>
-		</critical>
-	    </imageUniformity_percent>
-	</limits>
     </action>
 
     <action>
@@ -590,19 +591,8 @@ Onderstaand een configuratie file voor een GE scanner
 	    naming gets a prefix "WAD_MR_B0_read". -->
 	    <type>GE_VUMC_custom</type>
 	</params>
-	<limits>
-	    <B0_uniformity_ppm>
-		<acceptable>
-		    <lower>0.0</lower>
-		    <upper>1.5</upper>
-		</acceptable>
-		<critical>		
-		    <lower>0.0</lower>
-		    <upper>2.0</upper>
-		</critical>
-	    </B0_uniformity_ppm>
-	</limits>
     </action>
 
 </WAD_MR_config>
+
 ```
