@@ -135,10 +135,13 @@ SNR berekend volgens WAD_MR_SNR, per spoel element van een phased array spoel. D
 
 ### WAD_MR_B0_uniformity
 Berekening van uniformiteit van het B0 veld. Aangezien dit zeer fabrikant-specifiek is, zijn er implementaties per fabrikant gemaakt. In de configuratie file moet worden aangegeven welke "read" functie er gebruikt moet worden. Momenteel zijn geimplementeerd:
-* `PhilipsDoubleEcho` Voor product versie protocol gradient echo met 2 echo tijden, en fase beelden.
+* `PhilipsDoubleEcho` Voor product versie protocol gradient echo met 2 echo tijden, en fase beelden.  
+TODO: Inlezen B0 map van een DIXON sequentie.
 * `SiemensPhaseDifference` Voor product versie B0-map, valt onder fMRI licensie. Let op dat de B0 map alleen met 2e orde shim mogelijk is (indien aanwezig) waardoor aanwezige verstoringen worden 'weggeshimt'.
 * `SiemensServiceStimEcho` Voor de service sequentie met stimulated echo's, dit geeft alleen een resultaat als beeld, maar geen getal.
-* `GE_VUMC_custom` Custom sequentie VUmc in research mode.
+* `GE_VUMC_custom` Custom sequentie VUmc in research mode
+* `GE_B0map` Type-in product sequentie GE (scant alleen in iso-centrum)
+* `ToshibaAAS` Product auto shim. Wordt standaard niet met DICOM send verstuurd, vereist daarom speciale instelling DICOM node op de scanner
 
 ## Configuratie file
 ### Acties
