@@ -1,4 +1,6 @@
-De analysemodule WAD_MG voor WAD software is bedoeld voor analyse van flatfield opnames van een mammograaf. De analysemodule kent twee acties:
+De analysemodule WAD_MG voor WAD software is bedoeld voor analyse van flatfield opnames van een mammograaf, en is getest voor de Lorad Selenia mammograaf.  
+
+De analysemodule kent twee acties:
 
 1. [WAD_MG_AEC](WAD_MG#wad_mg_aec): analyse van parameters uit de DICOM header gerelateerd aan de belichtingsautomaat (Automatic Exposure Control, AEC)
 1. [WAD_MG_flatField](WAD_MG#wad_mg_flatfield): analyse van een flatfield opname
