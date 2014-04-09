@@ -1,4 +1,5 @@
-De analysemodule WAD_MR voor WAD software is bedoeld voor analyse van opnames van het ACR fantoom, maar diverse onderdelen ('acties') zijn ook bruikbaar voor andere fantomen. De analysemodule kent onderstaande acties:
+De analysemodule WAD_MR voor WAD software is bedoeld voor analyse van opnames van het ACR fantoom, maar diverse onderdelen ('acties') zijn ook bruikbaar voor andere fantomen. De module is getest voor GE, Philips, Siemens en Toshiba MRI scanners.  
+De analysemodule kent onderstaande acties:
 
 1. [WAD_MR_TxAmplFreq](WAD_MR#wad_mr_txamplfreq): Transmitter amplitude en frequentie uit de DICOM header.
 1. [WAD_MR_geomXY](WAD_MR#wad_mr_geomxy): Geometrie in het beeldvlak van een ronde of elliptische doorsnede van fantoom. Deze module meet de diameter van het fantoom in horizontale en verticale richting. Bij gebruik van het ACR fantoom is dit de transversale doorsnede.
