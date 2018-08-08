@@ -3,13 +3,21 @@
 Dit archief is bedoeld voor analyse modules geschreven in Matlab die gebruikt kunnen worden als onderdeel van de WAD software.
 
 ### Algemeen
-Voor de WAD software is een executable file nodig. Om Matlab broncode (m-files) te 'compileren' is een Matlab installatie met de [Compiler](http://www.mathworks.nl/products/compiler/index.html) licensie benodigd. Voor eindgebruikers van de WAD software die gebruik maken van de gecompileerde Matlab programma's is echter **geen** Matlab licensie benodigd. Wel noodzakelijk is de installatie van een Matlab runtime omgeving, de zogenaamde Matlab Compiler Runtime (MCR). De MCR is zonder beperking te [downloaden of distribueren](http://www.mathworks.nl/products/compiler/mcr/index.html). Wel is het nodig dat de [versie van de MCR](http://www.mathworks.nl/support/solutions/en/data/1-4GSNCF/index.html) combineert met de versie van Matlab waarmee de broncode gecompileerd is.
+Voor de WAD software is een executable file nodig van de analyse modules die in Matlab geschreven zijn. Om Matlab broncode (m-files) te 'compileren' is een Matlab installatie met de [Compiler](http://www.mathworks.nl/products/compiler/index.html) licensie benodigd. Voor eindgebruikers van de WAD software die gebruik maken van de gecompileerde Matlab programma's is echter **geen** Matlab licensie benodigd. Wel noodzakelijk is de installatie van een Matlab runtime omgeving, de zogenaamde Matlab Compiler Runtime (MCR). De MCR is zonder beperking te [downloaden of distribueren](http://www.mathworks.nl/products/compiler/mcr/index.html). Wel is het nodig dat de [versie van de MCR](http://www.mathworks.nl/support/solutions/en/data/1-4GSNCF/index.html) combineert met de versie van Matlab waarmee de broncode gecompileerd is.
 
-Als de WAD software op een Linux server geinstalleerd is, dan moet de analyse module geinformeerd zijn over de lokatie van de MCR installatie. De lokatie /usr/local/MCR staat momenteel "hard coded" in een opstartscript. De aanbeveling is om bij installatie van MCR op Linux dus ook de lokatie /usr/local/MCR in te voeren als installatie lokatie.
+De MCR versie R2018a (9.4) kan [hier](http://www.mathworks.com/products/compiler/mcr/index.html) gedownload worden.
+Als de WAD software op een Linux server geinstalleerd is, dan moet de analyse module geinformeerd zijn over de lokatie van de MCR installatie. De lokatie staat momenteel "hard coded" in een opstartscript. MCR daarom installeren in $HOME/MATLAB_Runtime (bijv. /home/wad/MATLAB_Runtime), installeren als WAD user.
+De standaard locatie /usr/local/MATLAB/MATLAB_Runtime wordt ook ondersteund door het opstartscript.
 
-Verder gebruikt MCR libxp6, dit pakket moet geinstalleerd worden met [Ubuntu/Debian] `sudo apt-get install libxp6` of [RedHat] `sudo yum install libxp6`. Bij nieuwe distributies moet het libxp6 pakket samen met de runtime omgeving gedownload worden en met `sudo dpkg -i libxp6_1.0.2-2_amd64.deb` geinstalleerd worden.
 
-Voor WAD2 is er momenteel nog een afhankelijkheid van de python module 'dicom' te installeren met `pip3 install --user dicom` (voor python3) of `pip install --user dicom` (voor python2).
+Installatie vanaf commandline met:
+```
+mkdir MCR_install
+cd MCR_install
+wget http://ssd.mathworks.com/supportfiles/downloads/R2018a/deployment_files/R2018a/installers/glnxa64/MCR_R2018a_glnxa64_installer.zip
+unzip MCR_R2018a_glnxa64_installer.zip
+./install
+```
 
 ### Voor gebruikers
 1. [WAD_MG: Mammografie](wiki/WAD_MG)
