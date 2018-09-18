@@ -11,12 +11,16 @@ De standaard locatie /usr/local/MATLAB/MATLAB_Runtime wordt ook ondersteund door
 
 
 Installatie vanaf commandline met:
+
 ```
 mkdir MCR_install
 cd MCR_install
 wget http://ssd.mathworks.com/supportfiles/downloads/R2018a/deployment_files/R2018a/installers/glnxa64/MCR_R2018a_glnxa64_installer.zip
 unzip MCR_R2018a_glnxa64_installer.zip
-./install
+# for scripted installation
+./install -mode silent -agreeToLicense yes -destinationFolder $HOME/MATLAB_Runtime
+# or for interactive installation simply use
+# ./install
 ```
 
 ### Voor gebruikers
