@@ -23,6 +23,9 @@ unzip MCR_R2018a_glnxa64_installer.zip
 # ./install
 ```
 
+On CentOS 7 / RedHat 7 you need to install libXt
+```sudo yum install libXt```
+
 ### Voor gebruikers
 1. [WAD_MG: Mammografie](wiki/WAD_MG)
 1. [WAD_MR: MRI](wiki/WAD_MR)
